@@ -1,25 +1,58 @@
-# Środowisko i cache Pythona
-.venv/
-venv/
-__pycache__/
-*.py[cod]
-*$py.class
-*.egg-info/
-.pytest_cache/
-
-# Pliki generowane przez aplikację i WebView2
+# --- Heimdall Gate (pliki lokalne / wrażliwe) ---
+profiles.json
+disable.flag
 logs/
 *.log
-disable.flag
-*.WebView2/
-EBWebView/
 
-# Lokalne ścieżki użytkownika (do repo trafia tylko profiles.example.json)
-profiles.json
+# --- .NET / C# / WPF ---
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Ll]og/
+[Ll]ogs/
+artifacts/
+publish/
 
-# Edytory i Windows
-.vscode/
+# --- Visual Studio / Rider / VS Code ---
+.vs/
 .idea/
-*.swp
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.sln.iml
+*.csproj.user
+
+# --- NuGet / Testy / Cache ---
+*.nupkg
+*.snupkg
+**/packages/*
+!**/packages/build/
+*.nuget.props
+*.nuget.targets
+project.lock.json
+project.fragment.lock.json
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+
+# --- Windows ---
 Thumbs.db
-desktop.ini
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
