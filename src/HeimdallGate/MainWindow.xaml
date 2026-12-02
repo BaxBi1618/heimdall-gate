@@ -1,12 +1,58 @@
 ﻿<Window x:Class="HeimdallGate.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:HeimdallGate"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Topmost="True"
+        Background="#0D0F14"
+        Foreground="#F3F4F6"
+        FontFamily="Segoe UI">
 
+    <Grid Margin="64">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Nagłówek -->
+        <DockPanel Grid.Row="0" Margin="0,0,0,40">
+            <StackPanel DockPanel.Dock="Left">
+                <TextBlock Text="HEIMDALL GATE"
+                           FontSize="14"
+                           FontWeight="SemiBold"
+                           Foreground="#60A5FA"/>
+                <TextBlock Text="Wybierz tryb pracy"
+                           FontSize="36"
+                           FontWeight="Bold"
+                           Margin="0,4,0,0"/>
+            </StackPanel>
+        </DockPanel>
+
+        <!-- licznik pominięcia -->
+        <StackPanel Grid.Row="1"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
+            <TextBlock x:Name="TimerText"
+                       HorizontalAlignment="Center"
+                       MinHeight="28"
+                       Margin="0,0,0,16"
+                       FontSize="18"
+                       FontWeight="SemiBold"
+                       Foreground="#E5E7EB"
+                       Text=""/>
+
+            <WrapPanel x:Name="ProfilesPanel"
+                       HorizontalAlignment="Center"/>
+        </StackPanel>
+
+        <!-- Podpowiedź skrótów na dole -->
+        <TextBlock Grid.Row="2"
+                   HorizontalAlignment="Center"
+                   Margin="0,32,0,0"
+                   FontSize="14"
+                   Foreground="#6B7280"
+                   Text="[1-9] Szybki wybór   •   [← / →] Nawigacja   •   [Enter] Uruchom   •   [Esc] Pulpit"/>
     </Grid>
 </Window>
