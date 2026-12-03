@@ -14,6 +14,7 @@ public partial class MainWindow : Window
     private readonly Action _onCancel;
     private readonly List<Border> _cards = [];
     private readonly DispatcherTimer? _timer;
+    private readonly int _initialTimeoutSeconds;
 
     private int _selectedIndex;
     private int _remainingSeconds;
@@ -25,7 +26,8 @@ public partial class MainWindow : Window
         _profiles = config.Profiles;
         _onProfileSelected = onProfileSelected;
         _onCancel = onCancel;
-        _remainingSeconds = config.TimeoutSeconds;
+        _initialTimeoutSeconds = config.TimeoutSeconds;
+        _remainingSeconds = _initialTimeoutSeconds;
 
         BuildProfileCards();
         UpdateSelection(0);
@@ -135,14 +137,14 @@ public partial class MainWindow : Window
 
         if (e.Key == Key.Left)
         {
-            StopTimer();
+            ResetTimer();
             UpdateSelection(_selectedIndex - 1);
             return;
         }
 
         if (e.Key == Key.Right)
         {
-            StopTimer();
+            ResetTimer();
             UpdateSelection(_selectedIndex + 1);
             return;
         }
@@ -181,6 +183,16 @@ public partial class MainWindow : Window
     private void UpdateTimerText()
     {
         TimerText.Text = $"Pulpit za {_remainingSeconds} s";
+    }
+
+    private void ResetTimer()
+    {
+        if (_timer is null || _initialTimeoutSeconds <= 0) return;
+
+        _timer.Stop();
+        _remainingSeconds = _initialTimeoutSeconds;
+        UpdateTimerText();
+        _timer.Start();
     }
 
     private void StopTimer()
