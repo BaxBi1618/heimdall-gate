@@ -10,6 +10,8 @@ public sealed class WindowManager
     private readonly HeimdallConfig _config;
     private readonly List<Window> _windows = [];
     private int _isClosed;
+    private int _isSelectionHandled;
+
 
     public WindowManager(HeimdallConfig config)
     {
@@ -62,10 +64,7 @@ public sealed class WindowManager
 
         var mainWindow = new MainWindow(
             _config,
-            onProfileSelected: profile =>
-            {
-                CloseAll();
-            },
+            onProfileSelected: HandleProfileSelected,
             onCancel: CloseAll);
 
         mainWindow.Title = $"Heimdall Gate — monitory: {monitors.Count}, profili: {_config.Profiles.Count}";
@@ -89,12 +88,43 @@ public sealed class WindowManager
 
         foreach (var window in _windows)
         {
-            if (window.IsVisible)
+            try
             {
                 window.Close();
+            }
+            catch (InvalidOperationException)
+            {
+                
+            }
+            catch (Exception ex)
+            {
+                SafetyService.LogError($"Failed to close window '{window.GetType().Name}'", ex);
             }
         }
 
         Application.Current.Shutdown();
+    }
+
+    private async void HandleProfileSelected(ProfileItem profile)
+    {
+        if(Interlocked.Exchange(ref _isSelectionHandled, 1) == 1) return;
+
+        foreach (var window in _windows)
+        {
+            window.Hide();
+        }
+
+        try
+        {
+            await Task.Run(() => LauncherService.LaunchProfile(profile));
+        }
+        catch (Exception ex)
+        {
+            SafetyService.LogError($"Unexpected error launching profile '{profile.Name}'", ex);
+        }
+        finally
+        {
+            CloseAll();
+        }
     }
 }
